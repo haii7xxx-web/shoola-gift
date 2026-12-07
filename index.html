@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday شعوله</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: #100e18;
+    color: #fff;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+.screen {
+    min-height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 25px 18px;
+    animation: appear 1s ease;
+}
+
+.screen.active {
+    display: flex;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.intro {
+    background:
+      radial-gradient(circle at 50% 35%, #49304e 0%, #21192d 40%, #100e18 100%);
+}
+
+.intro h1 {
+    font-size: clamp(23px, 6vw, 34px);
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.intro p {
+    color: #d7c6dc;
+    font-size: 16px;
+}
+
+.big-balloon {
+    width: 125px;
+    height: 155px;
+    margin: 35px 0 20px;
+    border-radius: 50% 50% 45% 45%;
+    background: linear-gradient(135deg, #ffb4d1, #b94c91);
+    box-shadow: 0 0 45px #e78fba66;
+    position: relative;
+    cursor: pointer;
+    animation: float 2.5s ease-in-out infinite;
+}
+
+.big-balloon::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 85px;
+    background: #e7c8dc88;
+    top: 150px;
+    left: 50%;
+}
+
+.big-balloon::before {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 45%;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-top: 12px solid #c85b9c;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50% { transform: translateY(-17px) rotate(3deg); }
+}
+
+.open-hint {
+    color: #e9c9df;
+    margin-top: 25px;
+    animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .45; }
+}
+
+.balloons-screen {
+    background:
+      radial-gradient(circle at top, #39263e, #171421 65%, #100e18);
+}
+
+.counter {
+    font-size: 18px;
+    color: #e9c5dd;
+    margin-bottom: 12px;
+}
+
+.balloons-screen h2 {
+    font-weight: 400;
+    margin: 0 0 25px;
+}
+
+.balloon-area {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(75px, 105px));
+    gap: 22px 17px;
+    justify-content: center;
+    max-width: 390px;
+    width: 100%;
+}
+
+.balloon {
+    height: 112px;
+    border-radius: 50% 50% 46% 46%;
+    position: relative;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    font-weight: 600;
+    color: #ffffff;
+    text-shadow: 0 2px 5px #0005;
+    box-shadow: inset -10px -10px 18px #0002,
+                0 8px 25px #0003;
+    transition: transform .2s, opacity .3s;
+    animation: float 2.8s ease-in-out infinite;
+}
+
+.balloon:nth-child(even) {
+    animation-delay: .5s;
+}
+
+.balloon::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 40px;
+    background: #ffffff66;
+    top: 108px;
+    left: 50%;
+}
+
+.balloon.popped {
+    transform: scale(1.6);
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (max-width: 370px) {
+    .balloon-area {
+        grid-template-columns: repeat(3, 85px);
+        gap: 18px 12px;
+    }
+    .balloon {
+        height: 95px;
+    }
+}
+
+.birthday-screen {
+    background:
+      radial-gradient(circle at 50% 15%, #59405c, #251b32 48%, #100e18);
+}
+
+.card {
+    width: 100%;
+    max-width: 430px;
+    padding: 30px 21px;
+    border: 1px solid #ffffff25;
+    border-radius: 25px;
+    background: #ffffff0d;
+    box-shadow: 0 15px 60px #0005;
+    backdrop-filter: blur(12px);
+    animation: cardIn 1.3s ease;
+}
+
+@keyframes cardIn {
+    from { opacity: 0; transform: scale(.85) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.crown {
+    font-size: 48px;
+    margin-bottom: 4px;
+}
+
+.cake {
+    font-size: 65px;
+    margin: 5px 0;
+}
+
+.age {
+    font-size: 65px;
+    font-weight: 300;
+    color: #f5c5df;
+    line-height: 1.1;
+    text-shadow: 0 0 25px #e7a3cf66;
+}
+
+.name {
+    font-size: 35px;
+    margin: 10px 0;
+    color: #fff0f8;
+}
+
+.from {
+    color: #d9b8d0;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.english {
+    font-size: 19px;
+    direction: ltr;
+    color: #f5cce2;
+    margin: 20px 0;
+    line-height: 1.8;
+}
+
+.poem {
+    font-size: 17px;
+    line-height: 2.2;
+    color: #f5e7f1;
+    white-space: pre-line;
+    margin-top: 22px;
+}
+
+.music-controls {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.music-controls button {
+    border: 1px solid #ffffff44;
+    background: #ffffff14;
+    color: white;
+    padding: 11px 19px;
+    border-radius: 30px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.music-status {
+    font-size: 12px;
+    color: #d6bdd0;
+    margin-top: 13px;
+}
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<audio id="song" preload="auto" src="Ricky Montgomery - This December (Audio Only).m4a"></audio>
+
+<section class="screen intro active" id="intro">
+    <h1>حـَمدان أرسل لك بالون 🎈</h1>
+    <p>فيه شيء حلو ينتظرك...</p>
+
+    <div class="big-balloon" onclick="startBalloons()"></div>
+
+    <div class="open-hint">اضغطي للفتح</div>
+</section>
+
+<section class="screen balloons-screen" id="balloonsScreen">
+    <div class="counter" id="counter">0 / 17</div>
+    <h2>كل بالون يخبي لك فرحة 🎈</h2>
+    <p style="color:#cdb9ce; margin-bottom:25px">
+        افتحي البالونات واحدًا تلو الآخر
+    </p>
+
+    <div class="balloon-area" id="balloonArea"></div>
+</section>
+
+<section class="screen birthday-screen" id="birthdayScreen">
+    <div class="card">
+        <div class="crown">👑</div>
+        <div class="cake">🎂</div>
+
+        <div class="age">17</div>
+        <div class="name">شعوله</div>
+        <div class="from">من حـَمدان</div>
+
+        <div class="english">
+            Happy birthday<br>
+            my sweet girl
+        </div>
+
+        <div class="poem">توالدت الأنوار يوم وُلِدْتِ
+
+كل عام وانتي نور هالأرض كل عام
+
+اليوم، ما هو عيد ميلادك انتي
+
+اليوم هذا .. عيد ميلاد الأيام</div>
+
+        <div class="music-controls">
+            <button onclick="toggleMusic()" id="playButton">إيقاف مؤقت ⏸</button>
+            <button onclick="restartMusic()">إعادة المقطع ↻</button>
+        </div>
+
+        <div class="music-status" id="musicStatus">
+            🎵 This December
+        </div>
+    </div>
+</section>
+
+<script>
+const intro = document.getElementById("intro");
+const balloonsScreen = document.getElementById("balloonsScreen");
+const birthdayScreen = document.getElementById("birthdayScreen");
+const balloonArea = document.getElementById("balloonArea");
+const counter = document.getElementById("counter");
+const song = document.getElementById("song");
+
+const TOTAL = 17;
+const SONG_START = 109.5;
+
+let popped = 0;
+let musicStarted = false;
+let fadingTimer = null;
+
+const colors = [
+    ["#ff8fab", "#d94b79"],
+    ["#b69cff", "#7753c9"],
+    ["#8bd8d0", "#389e9a"],
+    ["#ffd27f", "#e99a38"],
+    ["#91bfff", "#477acb"],
+    ["#f5a7d6", "#bd5a9a"],
+    ["#a5d69c", "#559d67"],
+    ["#ffb49c", "#db715e"],
+    ["#c6a6ff", "#8860d1"],
+    ["#ffe49b", "#d9ad4e"],
+    ["#92d9ed", "#429bb8"],
+    ["#f3a6a6", "#c95e70"],
+    ["#b3b4ff", "#6e70c9"],
+    ["#ffc4df", "#d86eaa"],
+    ["#a6e0c1", "#4f9c79"],
+    ["#e5b4ff", "#a45ec7"],
+    ["#ffe0a6", "#d99a50"]
+];
+
+function showScreen(screen) {
+    document.querySelectorAll(".screen").forEach(s => {
+        s.classList.remove("active");
+    });
+    screen.classList.add("active");
+}
+
+function startBalloons() {
+    showScreen(balloonsScreen);
+    createBalloons();
+}
+
+function createBalloons() {
+    balloonArea.innerHTML = "";
+
+    for (let i = 1; i <= TOTAL; i++) {
+        const balloon = document.createElement("div");
+        balloon.className = "balloon";
+        balloon.textContent = i;
+
+        const color = colors[i - 1];
+        balloon.style.background =
+            `linear-gradient(135deg, ${color[0]}, ${color[1]})`;
+
+        balloon.addEventListener("click", () => popBalloon(balloon, i));
+        balloonArea.appendChild(balloon);
+    }
+}
+
+function playPopSound() {
+    try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioContext();
+
+        const oscillator = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        oscillator.type = "triangle";
+        oscillator.frequency.setValueAtTime(450, ctx.currentTime);
+        oscillator.frequency.exponentialRampToValueAtTime(
+            100, ctx.currentTime + 0.09
+        );
+
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(
+            0.001, ctx.currentTime + 0.1
+        );
+
+        oscillator.connect(gain);
+        gain.connect(ctx.destination);
+
+        oscillator.start();
+        oscillator.stop(ctx.currentTime + 0.1);
+        oscillator.onended = () => ctx.close();
+    } catch (e) {}
+}
+
+function popBalloon(balloon, number) {
+    if (balloon.classList.contains("popped")) return;
+    if (number !== popped + 1) return;
+
+    popped++;
+    counter.textContent = `${popped} / ${TOTAL}`;
+
+    playPopSound();
+
+    balloon.classList.add("popped");
+
+    if (popped === TOTAL) {
+        startMusicAutomatically();
+
+        setTimeout(() => {
+            showScreen(birthdayScreen);
+            launchConfetti();
+        }, 450);
+    }
+}
+
+function setExactStartTime() {
+    try {
+        song.currentTime = SONG_START;
+    } catch (e) {}
+}
+
+function startMusicAutomatically() {
+    if (musicStarted) return;
+    musicStarted = true;
+
+    const status = document.getElementById("musicStatus");
+    const playButton = document.getElementById("playButton");
+
+    song.volume = 0;
+
+    const beginPlayback = () => {
+        if (song.readyState >= 1) {
+            setExactStartTime();
+        } else {
+            song.addEventListener("loadedmetadata", setExactStartTime, { once: true });
+        }
+
+        const playPromise = song.play();
+        if (playPromise !== undefined) {
+            playPromise.then(() => {
+                setExactStartTime();
+                fadeMusicIn();
+                status.textContent = "🎵 This December";
+                playButton.textContent = "إيقاف مؤقت ⏸";
+            }).catch(() => {
+                status.textContent = "اضغطي تشغيل الأغنية 🎵";
+                playButton.textContent = "تشغيل الأغنية ▶";
+            });
+        }
+    };
+
+    beginPlayback();
+}
+
+function fadeMusicIn() {
+    clearInterval(fadingTimer);
+
+    song.volume = 0;
+
+    let volume = 0;
+    fadingTimer = setInterval(() => {
+        volume += 0.015;
+        song.volume = Math.min(volume, 0.38);
+
+        if (volume >= 0.38) {
+            clearInterval(fadingTimer);
+        }
+    }, 200);
+}
+
+function toggleMusic() {
+    const button = document.getElementById("playButton");
+    const status = document.getElementById("musicStatus");
+
+    if (song.paused) {
+        if (!musicStarted) {
+            musicStarted = true;
+            song.volume = 0;
+            setExactStartTime();
+        }
+
+        song.play().then(() => {
+            fadeMusicIn();
+            button.textContent = "إيقاف مؤقت ⏸";
+            status.textContent = "🎵 This December";
+        }).catch(() => {
+            status.textContent = "تعذّر تشغيل الأغنية، حاولي مرة أخرى";
+        });
+    } else {
+        song.pause();
+        clearInterval(fadingTimer);
+        button.textContent = "تشغيل ▶";
+    }
+}
+
+function restartMusic() {
+    clearInterval(fadingTimer);
+
+    song.pause();
+    setExactStartTime();
+    song.volume = 0;
+
+    song.play().then(() => {
+        fadeMusicIn();
+        document.getElementById("playButton").textContent =
+            "إيقاف مؤقت ⏸";
+    }).catch(() => {
+        document.getElementById("musicStatus").textContent =
+            "اضغطي تشغيل الأغنية 🎵";
+    });
+}
+
+function launchConfetti() {
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const pieces = [];
+
+    for (let i = 0; i < 110; i++) {
+        pieces.push({
+            x: Math.random() * canvas.width,
+            y: -Math.random() * canvas.height,
+            size: Math.random() * 7 + 3,
+            speed: Math.random() * 3 + 1,
+            color: colors[Math.floor(Math.random() * colors.length)][0],
+            rotation: Math.random() * 360
+        });
+    }
+
+    let frames = 0;
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        pieces.forEach(p => {
+            p.y += p.speed;
+            p.rotation += 2;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation * Math.PI / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+            ctx.restore();
+
+            if (p.y > canvas.height) {
+                p.y = -10;
+                p.x = Math.random() * canvas.width;
+            }
+        });
+
+        frames++;
+        if (frames < 450) {
+            requestAnimationFrame(animate);
+        } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    }
+
+    animate();
+}
+
+window.addEventListener("resize", () => {
+    const canvas = document.getElementById("confetti");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
