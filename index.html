@@ -261,16 +261,30 @@
       transform: scale(0.98);
     }
 
-    .player-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    .player-card {
       background: #fdf2f8;
       border: 1px solid #fbcfe8;
-      border-radius: 16px;
-      padding: 10px 12px;
+      border-radius: 20px;
+      padding: 13px 14px;
       margin-bottom: 18px;
+      box-shadow: 0 8px 20px rgba(219, 39, 119, 0.08);
+    }
+
+    .player-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .song-cover {
+      width: 50px;
+      height: 50px;
+      border-radius: 13px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(190, 24, 93, 0.2);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      background: #fff;
     }
 
     .player-info {
@@ -283,13 +297,13 @@
       font-size: 13px;
       font-weight: 800;
       color: #831843;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      line-height: 1.4;
+      word-break: break-word;
     }
 
     .player-sub {
       font-size: 11px;
+      font-weight: 700;
       color: #9d174d;
       margin-top: 2px;
     }
@@ -297,6 +311,7 @@
     .player-btns {
       display: flex;
       gap: 6px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
@@ -310,6 +325,31 @@
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+
+    .progress-wrap {
+      margin-top: 11px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      direction: ltr;
+    }
+
+    .time-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: #831843;
+      min-width: 36px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .seek-slider {
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      accent-color: #db2777;
+      cursor: pointer;
     }
 
     .cake-visual {
@@ -433,7 +473,6 @@
       cursor: pointer;
     }
 
-    /* دائرة سرية صغيرة جداً تحتاج زوم لقراءة الكلمة بداخلها */
     .micro-clue-ring {
       width: 20px;
       height: 20px;
@@ -476,7 +515,6 @@
 </head>
 <body>
 
-  <!-- شاشة افتتاحية أنيقة -->
   <div id="screen-welcome" class="screen active">
     <div class="card">
       <div class="welcome-badge">مفاجأة خاصة • 17</div>
@@ -489,7 +527,6 @@
     </div>
   </div>
 
-  <!-- المرحلة 1: بالون واحد تلو الآخر من 1 إلى 17 -->
   <div id="screen-balloons" class="screen">
     <div id="counter-badge" class="progress-pill">1 / 17 🎈</div>
     <div id="main-title" class="top-title">حـَمدان أرسل لك بالون</div>
@@ -503,7 +540,6 @@
     </div>
   </div>
 
-  <!-- المرحلة 2: اليوم هو يومك -->
   <div id="screen-day" class="screen">
     <div class="card">
       <div class="day-balloons">
@@ -516,17 +552,25 @@
     </div>
   </div>
 
-  <!-- المرحلة 3: البطاقة النهائية -->
   <div id="screen-final" class="screen">
     <div class="card">
-      <div class="player-bar">
-        <div class="player-info">
-          <div class="player-title">This December - Ricky Montgomery</div>
-          <div class="player-sub">المقطع المميز (1:49.50)</div>
+      <div class="player-card">
+        <div class="player-top">
+          <img class="song-cover" src="cover.jpg.AVIF" alt="This December" />
+          <div class="player-info">
+            <div class="player-title">This December - Ricky Montgomery</div>
+            <div class="player-sub">المقطع المميز (1:49)</div>
+          </div>
+          <div class="player-btns">
+            <button id="toggle-play-btn" class="icon-btn" onclick="toggleSong()">❚❚</button>
+            <button class="icon-btn" onclick="playFromChorus()">↻</button>
+          </div>
         </div>
-        <div class="player-btns">
-          <button id="toggle-play-btn" class="icon-btn" onclick="toggleSong()">❚❚</button>
-          <button class="icon-btn" onclick="playFromChorus()">↻</button>
+
+        <div class="progress-wrap">
+          <span id="current-time-label" class="time-label">1:49</span>
+          <input id="seek-slider" class="seek-slider" type="range" min="0" max="100" value="0" step="0.1" />
+          <span id="duration-time-label" class="time-label">0:00</span>
         </div>
       </div>
 
@@ -575,6 +619,7 @@
     const CHORUS_START = 109.5;
     let currentIndex = 1;
     let continuousRainTimer = null;
+    let isSeeking = false;
 
     const palette = [
       { balloon: "linear-gradient(145deg, #f472b6, #db2777)", bg1: "#fff1f6", bg2: "#fce7f3" },
@@ -602,6 +647,55 @@
     const tapGuide = document.getElementById("tap-guide");
     const bgSong = document.getElementById("bg-song");
     const togglePlayBtn = document.getElementById("toggle-play-btn");
+    const seekSlider = document.getElementById("seek-slider");
+    const currentTimeLabel = document.getElementById("current-time-label");
+    const durationTimeLabel = document.getElementById("duration-time-label");
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return "0:00";
+      const total = Math.floor(sec);
+      const mins = Math.floor(total / 60);
+      const secs = total % 60;
+      return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
+    }
+
+    function syncPlayerUI() {
+      const dur = bgSong.duration || 0;
+      const cur = bgSong.currentTime || CHORUS_START;
+      if (dur > 0) {
+        seekSlider.max = dur;
+        durationTimeLabel.textContent = formatTime(dur);
+      }
+      if (!isSeeking) {
+        seekSlider.value = cur;
+        currentTimeLabel.textContent = formatTime(cur);
+      }
+    }
+
+    seekSlider.addEventListener("input", () => {
+      isSeeking = true;
+      currentTimeLabel.textContent = formatTime(parseFloat(seekSlider.value));
+    });
+
+    seekSlider.addEventListener("change", () => {
+      const targetTime = parseFloat(seekSlider.value);
+      if (isFinite(targetTime)) {
+        bgSong.currentTime = targetTime;
+      }
+      isSeeking = false;
+      syncPlayerUI();
+    });
+
+    bgSong.addEventListener("loadedmetadata", () => {
+      if (bgSong.duration && bgSong.duration <= CHORUS_START) {
+        bgSong.currentTime = 0;
+      } else {
+        bgSong.currentTime = CHORUS_START;
+      }
+      syncPlayerUI();
+    });
+
+    bgSong.addEventListener("timeupdate", syncPlayerUI);
 
     function startJourney() {
       playPopEffect();
@@ -719,6 +813,7 @@
     function playFromChorus() {
       try {
         bgSong.currentTime = CHORUS_START;
+        syncPlayerUI();
         bgSong.play().then(() => {
           togglePlayBtn.textContent = "❚❚";
         }).catch(() => {
@@ -764,16 +859,13 @@
       document.getElementById("cake-candle-icon").textContent = "🕯️";
       document.getElementById("wish-done-banner").classList.remove("show");
       bgSong.pause();
+      bgSong.currentTime = CHORUS_START;
+      syncPlayerUI();
       renderBalloon();
     }
 
-    bgSong.addEventListener("loadedmetadata", () => {
-      if (bgSong.duration && bgSong.duration <= CHORUS_START) {
-        bgSong.currentTime = 0;
-      }
-    });
-
     renderBalloon();
+    syncPlayerUI();
   </script>
 </body>
 </html>
